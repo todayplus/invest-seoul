@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인베스트서울 외국인투자 인센티브·기업지원 제도 안내</title>
+<style>
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --panel2:#f8fafc; --line:#e2e8f0;
+  --tx:#111827; --tx2:#4b5563; --tx3:#8b95a3;
+  --accent:#1d4ed8; --accent2:#0e7490;
+  --ok:#166534; --okbg:#e8f7ee; --warn:#92400e; --warnbg:#fdf4e3;
+  --bad:#9f1239; --badbg:#fdeef1;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --line:#2b333d;
+  --tx:#e6edf3; --tx2:#adbac7; --tx3:#768390;
+  --accent:#79a8ff; --accent2:#5ec5d6;
+  --ok:#7ee2a8; --okbg:#12301f; --warn:#f0c674; --warnbg:#332612;
+  --bad:#ff9db1; --badbg:#3a1420;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.72;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{max-width:1120px;margin:0 auto;padding:14px 18px 10px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.brand{flex:1 1 auto;min-width:200px}
+.brand strong{display:block;font-size:17px;letter-spacing:-.3px}
+.brand small{display:block;color:var(--tx3);font-size:12.5px;margin-top:2px}
+.tbtn{border:1px solid var(--line);background:var(--panel2);color:var(--tx2);
+  border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.tabs{max-width:1120px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{font-size:13px;text-decoration:none;color:var(--tx2);border:1px solid var(--line);
+  background:var(--panel2);border-radius:999px;padding:6px 13px}
+.tabs a.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+html[data-theme="dark"] .tabs a.active{color:#0d1117}
+.snav{position:sticky;top:var(--snavtop,96px);z-index:40;background:var(--panel2);
+  border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.snav ul{display:flex;gap:4px;list-style:none;margin:0;padding:8px 18px;max-width:1120px;
+  margin-left:auto;margin-right:auto;white-space:nowrap}
+.snav a{font-size:12.5px;color:var(--tx2);text-decoration:none;padding:5px 11px;border-radius:8px}
+.snav a:hover{background:var(--panel);color:var(--accent)}
+
+/* layout */
+main{padding:26px 0 10px}
+section{margin:0 0 34px}
+h1{font-size:27px;line-height:1.35;letter-spacing:-.6px;margin:6px 0 12px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+h3{font-size:15.5px;margin:0 0 9px;letter-spacing:-.2px}
+.lead{color:var(--tx2);font-size:15px;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:17px 18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:13px}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.grid.g4{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px}
+.kpi .lb{font-size:11.5px;color:var(--tx3);letter-spacing:.02em;font-weight:600}
+.kpi .vl{font-size:17px;font-weight:700;margin:4px 0 3px;letter-spacing:-.3px}
+.kpi .ds{font-size:12.5px;color:var(--tx2);line-height:1.6}
+
+/* badge */
+.bd{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  border:1px solid transparent;white-space:nowrap;vertical-align:middle}
+.bd-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.bd-w{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.bd-b{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.bd-a{background:transparent;color:var(--accent);border-color:var(--accent)}
+.bd-n{background:var(--panel2);color:var(--tx3);border-color:var(--line)}
+
+/* table */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--panel)}
+.tw>table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+.tw>table th,.tw>table td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tw>table thead th{background:var(--panel2);color:var(--tx2);font-size:12.5px;font-weight:700;white-space:nowrap}
+.tw>table tbody tr:last-child td{border-bottom:0}
+.tw>table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* lists */
+ul.cl{list-style:none;margin:0;padding:0}
+ul.cl li{position:relative;padding:0 0 0 21px;margin-bottom:7px;font-size:13.5px;color:var(--tx2)}
+ul.cl li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
+ul.cl.x li::before{content:"✕";color:var(--bad)}
+ul.cl.i li::before{content:"›";color:var(--accent);font-weight:800}
+
+/* note */
+.note{border-left:3px solid var(--accent);background:var(--panel2);border-radius:0 10px 10px 0;
+  padding:11px 14px;font-size:13px;color:var(--tx2);margin:13px 0}
+.note.w{border-left-color:var(--warn);background:var(--warnbg);color:var(--warn)}
+.note.b{border-left-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.note.o{border-left-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.note strong{color:inherit}
+
+/* flow */
+.flow{list-style:none;margin:0;padding:0}
+.flow>.step{position:relative;padding:0 0 20px 46px}
+.flow>.step::before{content:attr(data-n);position:absolute;left:0;top:0;width:30px;height:30px;
+  border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:700}
+html[data-theme="dark"] .flow>.step::before{color:#0d1117}
+.flow>.step::after{content:"";position:absolute;left:14.5px;top:34px;bottom:2px;width:1px;background:var(--line)}
+.flow>.step:last-child{padding-bottom:0}
+.flow>.step:last-child::after{display:none}
+.flow .sh{font-weight:700;font-size:14.5px}
+.flow .sm{font-size:12.5px;color:var(--tx2);margin-top:3px}
+.flow .st{font-size:11.5px;color:var(--tx3);margin-top:4px}
+
+/* diag */
+.diag{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow)}
+.qg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+.q label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;color:var(--tx2)}
+.q select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+  background:var(--panel2);color:var(--tx);font-size:13.5px;font-family:inherit}
+.btns{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;
+  padding:10px 20px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+html[data-theme="dark"] .btn{color:#0d1117}
+.btn.sec{background:transparent;color:var(--accent)}
+#res{margin-top:18px}
+.rbox{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--panel2);
+  border-radius:0 12px 12px 0;padding:13px 15px;margin-bottom:12px}
+.rbox h4{margin:0 0 8px;font-size:14px}
+.rbox.ok{border-left-color:var(--ok);background:var(--okbg)} .rbox.ok h4{color:var(--ok)}
+.rbox.warn{border-left-color:var(--warn);background:var(--warnbg)} .rbox.warn h4{color:var(--warn)}
+.rbox.bad{border-left-color:var(--bad);background:var(--badbg)} .rbox.bad h4{color:var(--bad)}
+.rbox ul{margin:0;padding-left:19px;font-size:13px;color:var(--tx2)}
+.rbox.ok ul,.rbox.warn ul,.rbox.bad ul{color:inherit}
+.rbox li{margin-bottom:5px}
+
+/* faq / links */
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:9px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;position:relative;padding-left:24px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"Q ";position:absolute;left:0;color:var(--accent);font-weight:800}
+details[open] summary{margin-bottom:9px;border-bottom:1px solid var(--line);padding-bottom:9px}
+details p{margin:0 0 8px;font-size:13.5px;color:var(--tx2)}
+details p:last-child{margin-bottom:0}
+.lk{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
+.lk:hover{border-color:var(--accent)}
+.lk b{display:block;font-size:14px;color:var(--tx)}
+.lk span{display:block;font-size:12.5px;color:var(--tx2);margin-top:3px}
+.lk em{display:block;font-size:11.5px;color:var(--tx3);font-style:normal;margin-top:5px;word-break:break-all}
+
+footer{border-top:1px solid var(--line);background:var(--panel);margin-top:14px}
+footer .ft{max-width:1120px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--tx3)}
+footer .ft p{margin:0 0 7px}
+
+@media (max-width:640px){
+  .hd{padding:10px 14px 8px;gap:10px}
+  .tabs{padding:0 14px 8px}
+  .snav{position:static}
+  .snav ul{padding:8px 14px}
+  h1{font-size:21px}
+  h2{font-size:17px}
+  .wrap{padding:0 14px}
+  .flow>.step{padding-left:40px}
+}
+</style>
+</head>
+<body>
+
+<style>
+  mark1 {
+    background-color: red;
+    color: white;
+  }
+</style>
+
+<style>
+  mark2 {
+    background-color: blue;
+    color: white;
+  }
+</style>
+
+<style>
+  mark3 {
+    background-color: green;
+    color: white;
+  }
+</style>
+
+<header>
+  <div class="hd">
+    <div class="brand">
+      <strong>인베스트서울 외국인투자 인센티브·기업지원 제도</strong>
+      <small>현금지원 · 보조금 · 조세감면 · 입주공간 · Core기업/올인원 패키지 정리</small>
+    </div>
+    <button class="tbtn" id="themeBtn" type="button">◐ 테마</button>
+  </div>
+  <nav class="snav">
+    <ul>
+      <li><a href="#overview">제도 개요</a></li>
+      <li><a href="#updates">2026 변경사항</a></li>
+      <li><a href="#eligible">신청 자격</a></li>
+      <li><a href="#target">지원 유형</a></li>
+      <li><a href="#docs">제출 서류</a></li>
+      <li><a href="#flow">절차</a></li>
+      <li><a href="#score">심사·평가</a></li>
+      <li><a href="#period">기간·연장</a></li>
+      <li><a href="#manage">사후관리·환수</a></li>
+      <li><a href="#diag">자가진단</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#links">관련 링크</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- 1. 개요 -->
+<section id="overview">
+  <h1>인베스트서울 외국인투자 인센티브·기업지원 제도</h1>
+  <p class="lead">
+    서울에 투자하는 외국인투자기업이 <strong>현금지원 · 고용/교육훈련보조금 · 취득세·재산세 감면 · 임대공간</strong>
+    네 가지 인센티브와, 서울투자진흥재단(인베스트서울)의 <strong>Core기업·올인원 패키지</strong> 지원사업을
+    어떤 요건에서 받을 수 있는지 정리한 페이지입니다.
+    근거는 「외국인투자 촉진법」 제14조의2 및 같은 법 시행령 제20조의2(현금지원),
+    「지방세특례제한법」 제78조의3(외국인투자에 대한 감면),
+    산업통상자원부 「현금지원제도 운영요령」, 그리고 인베스트서울이 공개한 인센티브·모집공고입니다.
+    지원 규모와 선정은 개별 협상·심의·공고에 위임되어 있어, 금액을 단정하지 않고
+    <span class="bd bd-w">공고 확인</span> 표기로 구분했습니다.
+  </p>
+
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="kpi"><div class="lb">공통 최소 요건</div><div class="vl">외국인투자비율 30% 이상</div>
+      <div class="ds">현금지원은 100분의 30 이상인 경우에 한함(현금지원제도 운영요령 제3조, 시행령 제20조의2)</div></div>
+    <div class="kpi"><div class="lb">투자 방식</div><div class="vl">신주취득</div>
+      <div class="ds">신주취득 방식의 외국인투자여야 함. 구주(기존 주식·지분) 취득은 조세감면 대상 제외(인베스트서울 조세감면 안내)</div></div>
+    <div class="kpi"><div class="lb">조세감면 최소 투자액</div><div class="vl">미화 200만 달러 이상</div>
+      <div class="ds">산업·형태에 따라 최소 투자금액 조건 차이 있음(인베스트서울 조세감면 안내)</div></div>
+    <div class="kpi"><div class="lb">취득세·재산세 감면</div><div class="vl">10년 100% + 5년 50%</div>
+      <div class="ds">사업개시일부터 10년간 전액, 그 다음 5년간 50%(지방세특례제한법 제78조의3)</div></div>
+    <div class="kpi"><div class="lb">고용보조금</div><div class="vl">월 100만원 이하 · 6개월</div>
+      <div class="ds">상시고용 5명 초과 인원에 대해 1인당 총 6개월 범위(인베스트서울 보조금 안내)</div></div>
+    <div class="kpi"><div class="lb">보조금 한도</div><div class="vl">각각 최대 2억원</div>
+      <div class="ds">고용보조금·교육훈련보조금 기업당 각 2억원 한도(인베스트서울 보조금 안내)</div></div>
+    <div class="kpi"><div class="lb">입주공간</div><div class="vl">10개소 257개실</div>
+      <div class="ds">보증금·임대료 지원. 입주조건은 센터별 상이 <span class="bd bd-w">개별 문의</span></div></div>
+    <div class="kpi"><div class="lb">담당 기관</div><div class="vl">서울투자진흥재단</div>
+      <div class="ds">현금지원은 외국인투자위원회 심의, 조세감면은 기획재정부가 결정</div></div>
+  </div>
+
+  <h3>제도 취지</h3>
+  <div class="grid g3">
+    <div class="card">
+      <h3><mark2>“지분율과 투자 방식이 문턱입니다”</mark2></h3>
+      <p style="font-size:13.5px;color:var(--tx2);margin:0">
+        인센티브 대부분은 <strong>외국인투자비율 30% 이상 + 신주취득</strong>을 전제로 합니다.
+        기존 주주 지분을 사들이는 구주 인수 방식은 자금이 커도 조세감면 대상에서 빠집니다.
+        딜 구조를 짜는 단계에서 이미 결과가 정해집니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3><mark2>“시설을 만드는 투자에 돈이 붙습니다”</mark2></h3>
+      <p style="font-size:13.5px;color:var(--tx2);margin:0">
+        현금지원 용도는 토지·건물 매입비/임대료, 건축비, 자본재·연구기자재 구입비,
+        전기·통신 등 기반시설 설치비입니다. 즉 <strong>공장·사업장·R&amp;D 시설의 신설 또는 증설</strong>이
+        전제이고, 단순 사무실 임차만으로는 접점이 없습니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3><mark2>“액수는 협상 결과입니다”</mark2></h3>
+      <p style="font-size:13.5px;color:var(--tx2);margin:0">
+        현금지원 금액은 <strong>협상 및 외국인투자위원회 심의를 거쳐 결정</strong>됩니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 최신 개정 반영 -->
+<section id="updates">
+  <h2>2026년 반영 사항 — 무엇이 열려 있는가</h2>
+  <p class="lead">인센티브 요건 자체는 상위 법령을 따르며, 실제로 매년 바뀌는 것은 인베스트서울 지원사업 공고입니다.</p>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:26%;min-width:180px">항목</th>
+        <th style="width:44%;min-width:240px">내용</th>
+        <th style="width:30%;min-width:170px">적용 시점</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>2026 Core기업 법률·회계 실사 지원</td>
+          <td>Core기업 <strong>전용</strong> 보조금 사업. 선착순, 정원 6개사(대기자 정원 0). 신청은 공고문 내 별도 전용 페이지에서만 접수 — 다른 수단 접수는 불인정</td>
+          <td><span class="bd bd-ok">신청 2026-08-14 13:00 ~ 2026-11-30 18:00</span><br><span class="bd bd-n">사업기간 2026-08-14 ~ 11-30</span></td>
+        </tr>
+        <tr>
+          <td>2026 올인원 패키지 지원기업 모집</td>
+          <td>평가 후 선정, 모집인원 제한 없음. 홈페이지 신청(오류 시 담당자 이메일 접수)</td>
+          <td><span class="bd bd-ok">2026-03-23 09:00 ~ 2026-11-30 23:50</span></td>
+        </tr>
+        <tr>
+          <td>2026년도 하반기 Core기업 모집(연장 공고)</td>
+          <td>2차 전형, 평가 후 선정. Core기업 지위가 전용 사업 참여의 전제가 됨</td>
+          <td><span class="bd bd-b">접수 종료 2026-08-06 16:00</span><br><span class="bd bd-n">사업기간 ~2026-12-31</span></td>
+        </tr>
+        <tr>
+          <td>2026년도 상반기 Core기업 모집(기간연장)</td>
+          <td>2차 전형, 평가 후 선정</td>
+          <td><span class="bd bd-b">접수 종료 2026-04-03 18:00</span></td>
+        </tr>
+        <tr>
+          <td>투자유치 공동 협력체계 전략 파트너사 모집</td>
+          <td>거점별 전략 파트너사 모집(기업모집형)</td>
+          <td><span class="bd bd-b">접수 종료 2026-08-14 14:00</span></td>
+        </tr>
+        <tr>
+          <td>차기 Core기업 모집</td>
+          <td>연 2회(상·하반기) 공고 패턴이 관측되나 차기 일정은 미공개</td>
+          <td><span class="bd bd-w">공고 확인</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note b">
+    <strong>함정.</strong> Core기업 전용 사업(법률·회계 실사 지원 등)은 <strong>Core기업 선정이 선행 조건</strong>입니다.
+    Core기업 모집이 이미 마감된 상태에서 전용 사업만 신청하려 해도 자격이 없습니다.
+  </div>
+</section>
+
+<!-- 3. 신청 자격 -->
+<section id="eligible">
+  <h2>신청 자격 — 갖출 것과 걸리는 것</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3><mark2>갖추어야 할 것</mark2></h3>
+      <ul class="cl">
+        <li>외국인투자비율 <strong>30% 이상</strong>(현금지원·보조금 공통, 시행령 제20조의2·운영요령 제3조)</li>
+        <li><strong>신주취득</strong> 방식의 외국인투자(인베스트서울 현금지원 지원요건)</li>
+        <li>공장·사업장 또는 R&amp;D 시설의 <strong>신설 또는 증설</strong> 계획(현금지원 지원요건)</li>
+        <li>보조금은 서울시 <strong>8대 신성장동력산업</strong> 분야 투자 또는 서울시가 MOU 등으로 직접 유치한 기업</li>
+        <li>보조금은 신규 고용·교육훈련이 <strong>최초 또는 증액 투자일로부터 5년 이내</strong></li>
+        <li>보조금은 <strong>전년도 상시 고용인원 증가분이 5명 초과</strong>(초과 인원분만 지급)</li>
+        <li>교육훈련보조금은 신규 고용 인력을 「직업교육훈련촉진법」상 <strong>직업교육훈련기관</strong>에서 교육</li>
+        <li>조세감면은 <strong>미화 200만 달러 이상</strong> 투자 + 공장·사업장 <strong>신설</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><mark1>신청할 수 없거나 대상에서 빠지는 경우</mark1></h3>
+      <ul class="cl x">
+        <li><strong>구주(기존 주식·지분) 취득</strong>에 의한 외국인투자 — 조세감면 대상 제외(인베스트서울 조세감면 절차 2단계 명시)</li>
+        <li>외국인투자비율 <strong>30% 미만</strong> — 현금지원 대상 자체가 아님(운영요령 제3조)</li>
+        <li>시설 신·증설이 없는 <strong>사무실 임차만의 진출</strong> — 현금지원 용도 항목에 해당 없음</li>
+        <li>상시 고용 증가분이 <strong>5명 이하</strong> — 고용보조금 지급 대상 인원이 발생하지 않음</li>
+        <li>최초·증액 투자일로부터 <strong>5년 초과</strong>한 시점의 신규 고용·교육훈련</li>
+        <li>사내 자체 교육만 실시 — 교육훈련보조금은 직업교육훈련기관 실시가 요건</li>
+        <li>Core기업이 아닌 기업의 <strong>Core기업 전용 사업</strong> 신청</li>
+        <li>공고에 지정된 전용 접수 페이지 외의 경로로 낸 서류 — <span class="bd bd-b">접수 불인정</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <strong>실무 인사이트.</strong> “외국인투자기업이다”와 “인센티브 대상이다”는 다릅니다.
+    지분율(30%)·취득방식(신주)·시설투자(신·증설) 세 축을 먼저 확인하지 않으면 이후 서류 작업이 전부 무의미해집니다.
+  </div>
+</section>
+
+<!-- 4. 지원 유형 -->
+<section id="target">
+  <h2>지원 유형 — 네 갈래 인센티브와 요건</h2>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:15%;min-width:110px">유형</th>
+        <th style="width:31%;min-width:230px">지원 대상</th>
+        <th style="width:26%;min-width:190px">기간·비율 요건</th>
+        <th style="width:28%;min-width:200px">체크포인트</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>① 현금지원</strong><br><span class="bd bd-a">국가·지자체</span></td>
+          <td>신성장동력산업 기술 수반 사업 / 첨단기술·첨단제품 공장 신·증설 / 소재·부품·장비 생산 공장 신·증설 / 관련 분야 연구전담인력 5명 이상 채용 연구시설 신·증설 / 대규모 고용 / 다국적기업의 국제·지역 본부</td>
+          <td>외국인투자비율 30% 이상, 신주취득(법 제14조의2, 시행령 제20조의2)</td>
+          <td>연구전담인력은 <strong>관련 분야 석사 이상 또는 학사 + 연구경력 3년 이상</strong>이어야 5명 카운트에 들어감</td>
+        </tr>
+        <tr>
+          <td><strong>② 고용·교육훈련 보조금</strong><br><span class="bd bd-a">서울시</span></td>
+          <td>서울시 8대 신성장동력산업(IT·융합, 녹색산업, 디지털 콘텐츠, 비즈니스 서비스, 패션·디자인, 금융, 관광·컨벤션, 바이오) 투자 외투기업 / 서울시가 MOU 등으로 직접 유치한 기업</td>
+          <td>최초·증액 투자일로부터 <strong>5년 이내</strong>의 신규 고용·교육훈련, 외국인투자비율 30% 이상</td>
+          <td>전년도 상시 고용 증가분 <strong>5명 초과분만</strong>. 내국인 상시고용 기준</td>
+        </tr>
+        <tr>
+          <td><strong>③ 조세감면</strong><br><span class="bd bd-a">기재부·지자체</span></td>
+          <td>국내 개발수준이 낮거나 개발되지 않은 기술 수반 사업 / 부가가치가 높고 타 산업 발전 지원효과가 큰 서비스업 / 개별형 외국인투자지역 입주기업</td>
+          <td>공장·사업장 <strong>신설</strong>, 미화 200만 달러 이상(산업·형태별 차이 있음)</td>
+          <td>구주 취득은 제외. 신청 기한은 <strong>사업개시일이 속하는 과세연도 종료일까지</strong></td>
+        </tr>
+        <tr>
+          <td><strong>④ 입주공간</strong><br><span class="bd bd-a">서울시</span></td>
+          <td>첨단산업센터 / 산학협력연구센터 / 서울국제금융오피스</td>
+          <td>센터별 상이 <span class="bd bd-w">개별 문의</span></td>
+          <td>서울국제금융오피스는 최대 입주기간 5년, 전용면적 1㎡당 월 30,000원(VAT 별도)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:20px">현금지원 고용 기준 — 업종별 인원 문턱</h3>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:70%;min-width:320px">업종 구분</th>
+        <th style="width:30%;min-width:120px">고용 인원</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>제조·건설·운송·정보서비스업 등</td><td class="num">300명 이상</td></tr>
+        <tr><td>도소매·숙박·금융보험·전문과학기술·여가 서비스업 등</td><td class="num">200명 이상</td></tr>
+        <tr><td>교육서비스업, 기타 개인 서비스업 등</td><td class="num">100명 이상</td></tr>
+        <tr><td>부동산업 및 임대업</td><td class="num">50명 이상</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note w">
+    위 인원은 <strong>고용을 근거로 현금지원 대상이 되는 경우</strong>의 기준입니다(인베스트서울 현금지원 지원대상).
+    첨단기술·소재부품장비 등 다른 지원대상 유형에 해당하면 이 인원 요건과 무관하게 검토됩니다.
+    두 요건을 섞어 설명하지 않도록 주의하세요.
+  </div>
+
+  <h3 style="margin-top:20px">입주공간 — 공간별 대상 산업</h3>
+  <div class="grid g3">
+    <div class="card">
+      <h3>첨단산업센터</h3>
+      <ul class="cl i">
+        <li>방송·영화 등 디지털 미디어</li>
+        <li>게임·애니메이션 등 디지털 콘텐츠</li>
+        <li>스마트 미디어, 자율주행 등 DMC 전략산업</li>
+        <li>IT·디자인 등 시너지 높은 업종</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>산학협력연구센터</h3>
+      <ul class="cl i">
+        <li>첨단산업센터와 동일한 4개 업종군</li>
+        <li>추가로 <strong>서울 소재 대학연구소·대학과 공동연구를 수행하는 외국 연구소</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>서울국제금융오피스</h3>
+      <ul class="cl i">
+        <li>국내 신규 또는 재진입 해외 금융 업종</li>
+        <li>여의도 ONE IFC 사무공간 + 비즈니스 지원</li>
+        <li>사용료 1㎡당 월 30,000원(VAT 별도)</li>
+        <li>최대 입주기간 5년</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">입주자격·임대기간·비용은 센터별로 달라 개별 문의가 필요합니다(안내 연락처 +82-2-6361-4120).</div>
+</section>
+
+<!-- 5. 제출 서류 -->
+<section id="docs">
+  <h2>제출 서류 — 확인된 것만</h2>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:20%;min-width:130px">구분</th>
+        <th style="width:42%;min-width:250px">서류</th>
+        <th style="width:38%;min-width:220px">핵심 요건·기한</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td rowspan="2">조세감면</td>
+          <td>조세감면 대상사업 사전확인 신청서</td>
+          <td>주무기관 기획재정부. 외국인투자신고 전 단계</td>
+        </tr>
+        <tr>
+          <td>외국인투자신고서 사본, 조세감면신청서, <strong>고도기술 증빙자료</strong></td>
+          <td><strong>사업개시일이 속하는 과세연도의 종료일까지</strong> 신청(인베스트서울 조세감면 절차 3단계)</td>
+        </tr>
+        <tr>
+          <td>외국인투자신고</td>
+          <td>외국인투자 신고서류</td>
+          <td>외국환은행 또는 KOTRA 접수. <strong>신주 등의 취득</strong>에 의한 투자만 해당</td>
+        </tr>
+        <tr>
+          <td>현금지원</td>
+          <td>투자계획서·사업계획 및 협상 자료</td>
+          <td><span class="bd bd-w">확인 필요</span> 세부 제출서류는 「현금지원제도 운영요령」 및 협상 절차에 위임</td>
+        </tr>
+        <tr>
+          <td>고용·교육훈련 보조금</td>
+          <td>고용 증빙(상시고용 인원 변동), 교육훈련 실시 증빙</td>
+          <td><span class="bd bd-w">확인 필요</span> 서식·제출 시기는 서울시 보조금 지급 절차에 위임. 교육은 직업교육훈련기관 실시분만</td>
+        </tr>
+        <tr>
+          <td>올인원 패키지</td>
+          <td><strong>2026년 서울투자진흥재단 올인원 패키지 신청서</strong>(공고 첨부 서식)</td>
+          <td>홈페이지 접수, 오류 시 담당자 이메일. 2026-11-30 23:50까지</td>
+        </tr>
+        <tr>
+          <td>Core기업 전용 사업</td>
+          <td>공고문·포스터에 안내된 전용 신청 페이지의 지정 서식</td>
+          <td><strong>지정 경로 외 접수분은 접수하지 않음</strong>. 2026-11-30 18:00까지, 선착순</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note w">
+    <strong>기간 계산 기준일.</strong> 보조금은 “<strong>최초 투자 또는 증액 투자가 있은 날</strong>”부터 5년,
+    고용 증가분은 “<strong>전년도</strong>” 상시 고용인원 대비로 계산합니다.
+    조세감면은 “<strong>사업개시일</strong>”이 감면 기산점이자 신청기한의 기준입니다.
+    기준일을 신고일·계약일로 착각해 계산하면 한 해가 밀립니다.
+  </div>
+  <div class="note b">
+    <strong>탈락 직결.</strong> 조세감면 신청을 사업개시일이 속하는 과세연도 종료일을 넘겨 제출하면
+    그 자체로 감면을 놓칩니다. 사업개시 시점을 확정하는 순간 캘린더에 마감일을 먼저 박아두어야 합니다.
+  </div>
+</section>
+
+<!-- 6. 절차 -->
+<section id="flow">
+  <h2>절차</h2>
+  <h3><mark>조세감면 신청·결정 절차</mark></h3>
+  <ol class="flow" style="margin-bottom:24px">
+    <li class="step" data-n="1">
+      <div class="sh">조세감면 대상사업 사전확인 신청</div>
+      <div class="sm">감면 대상 기술·서비스업 해당 여부를 미리 확인받는 단계</div>
+      <div class="st">주무기관: 기획재정부 (인베스트서울 조세감면 절차 1단계)</div>
+    </li>
+    <li class="step" data-n="2">
+      <div class="sh">외국인투자신고</div>
+      <div class="sm">신주 등의 취득에 의한 외국인투자만 해당. 기존 주식·지분 취득은 감면 대상 제외</div>
+      <div class="st">주무기관: 외국환은행 또는 KOTRA (절차 2단계)</div>
+    </li>
+    <li class="step" data-n="3">
+      <div class="sh">조세감면 신청</div>
+      <div class="sm">외국인투자신고서 사본 + 조세감면신청서 + 고도기술 증빙자료 제출</div>
+      <div class="st">기한: 사업개시일이 속하는 과세연도 종료일까지 / 주무기관: 기획재정부 (절차 3단계)</div>
+    </li>
+    <li class="step" data-n="4">
+      <div class="sh">조세감면 여부 결정</div>
+      <div class="sm">기획재정부와 신청기술 관련 주무 부처 간 협의. 기술자료 부족 또는 협의 지연 시 자료 보완 요청 및 처리기간 연장 통보</div>
+      <div class="st">관계부처 협의 (절차 4단계)</div>
+    </li>
+    <li class="step" data-n="5">
+      <div class="sh">조세감면 결정 통보</div>
+      <div class="sm">신청일로부터 20일 이내 통보 — 단, 4단계의 보완·연장이 있으면 늘어남</div>
+      <div class="st">주무기관: 기획재정부 (절차 5단계)</div>
+    </li>
+  </ol>
+
+  <h3><mark>현금지원 절차</mark></h3>
+  <ol class="flow" style="margin-bottom:24px">
+    <li class="step" data-n="1">
+      <div class="sh">지원 대상 해당 여부 확인</div>
+      <div class="sm">신성장동력·첨단기술·소재부품장비·연구시설·고용·지역본부 중 어느 유형에 해당하는지 특정</div>
+      <div class="st">외국인투자 촉진법 제14조의2</div>
+    </li>
+    <li class="step" data-n="2">
+      <div class="sh">요건 충족 확인</div>
+      <div class="sm">외국인투자비율 30% 이상 + 신주취득 + 시설 신·증설</div>
+      <div class="st">시행령 제20조의2, 현금지원제도 운영요령 제3조</div>
+    </li>
+    <li class="step" data-n="3">
+      <div class="sh">협상</div>
+      <div class="sm">지원 용도(토지·건물, 건축비, 자본재·연구기자재, 기반시설, 고용·교육훈련보조금)와 규모를 협의</div>
+      <div class="st"><span class="bd bd-w">기간 확인 필요</span> 소요기간은 원문에 미기재</div>
+    </li>
+    <li class="step" data-n="4">
+      <div class="sh">외국인투자위원회 심의</div>
+      <div class="sm">지원금액은 협상 및 외국인투자위원회 심의를 거쳐 결정 — 사전 확정 금액은 존재하지 않음</div>
+      <div class="st">인베스트서울 현금지원 안내 지원내용 비고</div>
+    </li>
+  </ol>
+
+  <h3><mark>인베스트서울 지원사업 절차</mark></h3>
+  <ol class="flow">
+    <li class="step" data-n="1">
+      <div class="sh">Core기업 모집 공고 확인 및 신청</div>
+      <div class="sm">상·하반기 공고, 평가 후 선정, 2차 전형</div>
+      <div class="st">2026 하반기 접수 2026-06-23 ~ 08-06 16:00 (종료)</div>
+    </li>
+    <li class="step" data-n="2">
+      <div class="sh">평가 및 Core기업 선정</div>
+      <div class="sm">모집인원 제한 없음(평가 결과에 따름)</div>
+      <div class="st"><span class="bd bd-w">배점·평가항목 공고 확인</span></div>
+    </li>
+    <li class="step" data-n="3">
+      <div class="sh">Core기업 전용 사업 신청</div>
+      <div class="sm">법률·회계 실사 지원 등. 선착순 6개사, 전용 신청 페이지에서만 접수</div>
+      <div class="st">2026-08-14 13:00 ~ 11-30 18:00 / 담당 02-6361-4145</div>
+    </li>
+    <li class="step" data-n="4">
+      <div class="sh">올인원 패키지 병행 신청</div>
+      <div class="sm">서울 진출 예정·완료 외국계 기업 대상, 홈페이지 신청</div>
+      <div class="st">2026-03-23 09:00 ~ 11-30 23:50 / 담당 02-6361-4124</div>
+    </li>
+  </ol>
+</section>
+
+<!-- 7. 심사 기준 -->
+<section id="score">
+  <h2>심사·평가 — 확정된 것과 위임된 것</h2>
+  <p class="lead">
+    이 제도군에는 공개된 정량 배점표가 없습니다. 인센티브는 <strong>요건 충족 여부 + 협상·심의</strong> 구조이고,
+    지원사업은 “평가 후 선정”으로만 고지되어 있습니다.
+  </p>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:22%;min-width:150px">항목</th>
+        <th style="width:16%;min-width:110px">성격</th>
+        <th style="width:36%;min-width:230px">판단 기준</th>
+        <th style="width:26%;min-width:150px">근거</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>외국인투자비율</td><td><span class="bd bd-b">결격형</span></td><td>100분의 30 미만이면 현금지원 대상 아님</td><td class="num">운영요령 제3조</td></tr>
+        <tr><td>투자 방식</td><td><span class="bd bd-b">결격형</span></td><td>신주취득이 아니면 조세감면 제외, 현금지원 요건 미충족</td><td class="num">인베스트서울 지원요건</td></tr>
+        <tr><td>시설 신·증설</td><td><span class="bd bd-b">결격형</span></td><td>공장·사업장·R&amp;D 시설의 신설 또는 증설</td><td class="num">인베스트서울 지원요건</td></tr>
+        <tr><td>최소 투자금액</td><td><span class="bd bd-b">결격형</span></td><td>조세감면은 미화 200만 달러 이상(산업·형태별 차이)</td><td class="num">인베스트서울 조세감면</td></tr>
+        <tr><td>고용 규모</td><td><span class="bd bd-a">가점형</span></td><td>업종별 문턱(50~300명) 충족 시 현금지원 대상 유형에 편입</td><td class="num">인베스트서울 현금지원</td></tr>
+        <tr><td>연구전담인력</td><td><span class="bd bd-a">가점형</span></td><td>석사 이상 또는 학사+3년 연구경력자 5명 이상</td><td class="num">인베스트서울 현금지원</td></tr>
+        <tr><td>지역본부 설치</td><td><span class="bd bd-a">가점형</span></td><td>다국적기업의 국제 또는 지역 본부는 독립 지원대상 유형</td><td class="num">인베스트서울 현금지원</td></tr>
+        <tr><td>8대 신성장동력 적합성</td><td><span class="bd bd-a">가점형</span></td><td>서울시 보조금의 대상 산업 해당 여부</td><td class="num">인베스트서울 보조금</td></tr>
+        <tr><td>서울시 직접 유치(MOU)</td><td><span class="bd bd-ok">대체 요건</span></td><td>8대 산업이 아니어도 MOU 등 직접 유치 기업이면 보조금 대상</td><td class="num">인베스트서울 보조금</td></tr>
+        <tr><td>지원사업 평가 배점</td><td><span class="bd bd-w">공고 확인</span></td><td>Core기업·올인원 패키지 모두 “평가 후 선정”만 고지, 세부 배점 비공개</td><td class="num">2026 모집공고</td></tr>
+        <tr><td>현금지원 금액</td><td><span class="bd bd-w">협상·심의</span></td><td>협상 및 외국인투자위원회 심의로 결정</td><td class="num">인베스트서울 현금지원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <strong>실무 인사이트.</strong> 결격형 네 항목은 사후에 보완이 불가능한 “구조 항목”이고,
+    가점형은 사업계획서 서술 품질로 갈리는 항목입니다.
+    특히 연구전담인력 5명은 <strong>학위·경력 증빙</strong>이 없으면 인원만 채워도 인정되지 않아,
+    서류 작성 품질만으로 실점하는 대표적 지점입니다.
+  </div>
+</section>
+
+<!-- 8. 기간·연장 -->
+<section id="period">
+  <h2>기간·연장·갱신</h2>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th style="width:22%;min-width:140px">구분</th>
+        <th style="width:26%;min-width:170px">기간</th>
+        <th style="width:26%;min-width:170px">기산점</th>
+        <th style="width:26%;min-width:170px">연장·갱신</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>취득세·재산세 감면</td>
+          <td>10년간 100% → 그 다음 5년간 50%</td>
+          <td><strong>사업개시일</strong></td>
+          <td>감면대상세액 = 산출세액 × 외국인투자비율 (지방세특례제한법 제78조의3)</td>
+        </tr>
+        <tr>
+          <td>고용·교육훈련 보조금</td>
+          <td>1인당 총 <strong>6개월</strong> 범위, 월 100만원 이하</td>
+          <td>최초 또는 증액 투자일로부터 5년 이내의 고용</td>
+          <td>기업당 각각 최대 2억원 한도 내 누적</td>
+        </tr>
+        <tr>
+          <td>서울국제금융오피스 입주</td>
+          <td>최대 <strong>5년</strong></td>
+          <td>입주 개시일</td>
+          <td><span class="bd bd-w">센터별 확인</span> 임대기간·조건 상이</td>
+        </tr>
+        <tr>
+          <td>조세감면 결정 처리</td>
+          <td>신청일로부터 <strong>20일 이내</strong> 통보</td>
+          <td>조세감면 신청일</td>
+          <td>자료 보완 요청 시 <strong>처리기간 연장 통보</strong>됨</td>
+        </tr>
+        <tr>
+          <td>Core기업 지위</td>
+          <td><span class="bd bd-w">공고 확인</span></td>
+          <td>선정일</td>
+          <td>상·하반기 모집으로 재신청 기회 발생</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:18px"><mark1>기간 요건에서 탈락하는 사유</mark1></h3>
+  <ul class="cl x">
+    <li>신규 고용·교육훈련이 최초·증액 투자일로부터 5년을 넘겨 발생한 경우</li>
+    <li>조세감면 신청을 사업개시일이 속하는 과세연도 종료일 이후에 제출한 경우</li>
+    <li>보조금 6개월·2억원 한도를 이미 소진한 상태에서 추가 청구하는 경우</li>
+    <li>선착순 사업(법률·회계 실사 지원 6개사)에서 정원이 마감된 뒤 신청한 경우 — 대기자 정원 0</li>
+    <li>모집 공고 접수기간이 종료된 사업에 대해 사후 신청하는 경우</li>
+  </ul>
+</section>
+
+<!-- 9. 사후관리 -->
+<section id="manage">
+  <h2>사후관리 · 제재 리스크</h2>
+  <p class="lead">
+    인베스트서울 안내문에는 제재 조항이 별도로 실려 있지 않습니다. 아래는 상위 법령 구조에서 확인되는 리스크이며,
+    구체적 처분 수준은 개별 협약과 법령에 위임됩니다.
+  </p>
+  <div class="grid g2">
+    <div class="card">
+      <h3><mark1>확인되는 리스크</mark1></h3>
+      <ul class="cl i">
+        <li>허위 또는 부당한 방법으로 현금지원을 신청한 경우 등에는 지원 결정 취소·환수 사유가 발생함 (외국인투자 촉진법 제14조의2 관련 규정)</li>
+        <li>조세감면은 외국인투자신고 후 일정 기간 내 <strong>감면기준 미달</strong> 시 감면이 유지되지 않을 수 있음 (지방세특례제한법 제78조의3) <span class="bd bd-w">세부 기준 확인 필요</span></li>
+        <li>외국인투자비율이 30% 아래로 떨어지면 요건 유지가 깨짐 — 후속 투자·증자 구조 변경 시 사전 검토 필요</li>
+        <li>보조금은 지급 후에도 고용 유지·교육 실시 사실에 대한 증빙 책임이 기업에 남음</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><mark1>반드시 짚을 것</mark1></h3>
+      <ul class="cl">
+        <li>현금지원은 <strong>협약 기반</strong>이므로 협약서상 의무(고용 유지, 투자 이행 시점)를 계약 검토 단계에서 확인</li>
+        <li>지분 매각·구조 재편은 감면·지원 요건을 흔들 수 있으므로 M&amp;A 전 사전 문의</li>
+        <li>고용 인원은 <strong>내국인 상시고용</strong> 기준이므로 계약직·파견 구성 변화에 유의</li>
+        <li>Core기업 전용 사업의 지원금은 사업 목적(법률·회계 실사) 외 용도로 쓸 수 없음</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note b">
+    <strong>경고.</strong> 인베스트서울 조세감면 안내문은 관세·개별소비세·부가가치세 면제의 근거를
+    “지방세특례제한법”으로 표기하고 있으나, 국세 면제는 통상 「조세특례제한법」 체계에서 다뤄집니다.
+    <span class="bd bd-w">법령 근거 확인 필요</span>
+  </div>
+</section>
+
+<!-- 10. 자가진단 -->
+<section id="diag">
+  <h2>자가진단 시뮬레이터</h2>
+  <p class="lead">
+    12개 문항은 각각 위 규정상 결격 사유·요건·가점 항목에 대응합니다.
+    결과는 <strong>참고용 간이 진단</strong>이며 실제 지원 여부는 협상·심의·개별 공고에 따라 결정됩니다.
+  </p>
+  <div class="diag">
+    <div class="qg">
+      <div class="q"><label for="q1">1. 외국인투자비율</label>
+        <select id="q1">
+          <option value="">선택</option>
+          <option value="a">30% 이상</option>
+          <option value="b">10% 이상 30% 미만</option>
+          <option value="c">10% 미만</option>
+          <option value="d">아직 미확정</option>
+        </select></div>
+      <div class="q"><label for="q2">2. 투자 방식</label>
+        <select id="q2">
+          <option value="">선택</option>
+          <option value="a">신주취득(증자·신설법인)</option>
+          <option value="b">기존 주식·지분(구주) 취득</option>
+          <option value="c">장기차관</option>
+          <option value="d">구조 미확정</option>
+        </select></div>
+      <div class="q"><label for="q3">3. 투자 규모</label>
+        <select id="q3">
+          <option value="">선택</option>
+          <option value="a">미화 200만 달러 이상</option>
+          <option value="b">100만 이상 200만 달러 미만</option>
+          <option value="c">100만 달러 미만</option>
+          <option value="d">미정</option>
+        </select></div>
+      <div class="q"><label for="q4">4. 시설 계획</label>
+        <select id="q4">
+          <option value="">선택</option>
+          <option value="a">공장·사업장 신설</option>
+          <option value="b">공장·사업장 증설</option>
+          <option value="c">R&amp;D 시설 신·증설</option>
+          <option value="d">사무실 임차만</option>
+        </select></div>
+      <div class="q"><label for="q5">5. 사업 분야</label>
+        <select id="q5">
+          <option value="">선택</option>
+          <option value="a">서울시 8대 신성장동력산업</option>
+          <option value="b">첨단기술·첨단제품 또는 소재·부품·장비 제조</option>
+          <option value="c">국내 개발수준이 낮은 기술 수반 사업</option>
+          <option value="d">그 외 일반 업종</option>
+        </select></div>
+      <div class="q"><label for="q6">6. 연구전담인력(석사 이상 또는 학사+연구경력 3년 이상)</label>
+        <select id="q6">
+          <option value="">선택</option>
+          <option value="a">5명 이상 채용 예정</option>
+          <option value="b">1~4명</option>
+          <option value="c">없음</option>
+        </select></div>
+      <div class="q"><label for="q7">7. 내국인 상시고용 증가분(전년도 대비)</label>
+        <select id="q7">
+          <option value="">선택</option>
+          <option value="a">5명 초과</option>
+          <option value="b">5명 이하</option>
+          <option value="c">증가 없음</option>
+        </select></div>
+      <div class="q"><label for="q8">8. 최초·증액 투자일로부터 경과 기간</label>
+        <select id="q8">
+          <option value="">선택</option>
+          <option value="a">5년 이내</option>
+          <option value="b">5년 초과</option>
+          <option value="c">투자 전 단계</option>
+        </select></div>
+      <div class="q"><label for="q9">9. 신규 인력 교육훈련 방식</label>
+        <select id="q9">
+          <option value="">선택</option>
+          <option value="a">직업교육훈련기관 위탁 예정</option>
+          <option value="b">사내 자체 교육만</option>
+          <option value="c">계획 없음</option>
+        </select></div>
+      <div class="q"><label for="q10">10. 서울시 유치 경로</label>
+        <select id="q10">
+          <option value="">선택</option>
+          <option value="a">서울시 MOU 등 직접 유치</option>
+          <option value="b">협의 중</option>
+          <option value="c">자체 진출</option>
+        </select></div>
+      <div class="q"><label for="q11">11. 다국적기업 국제·지역 본부 설치</label>
+        <select id="q11">
+          <option value="">선택</option>
+          <option value="a">설치 예정</option>
+          <option value="b">검토 중</option>
+          <option value="c">해당 없음</option>
+        </select></div>
+      <div class="q"><label for="q12">12. 입주공간 수요</label>
+        <select id="q12">
+          <option value="">선택</option>
+          <option value="a">미디어·콘텐츠·IT (첨단산업센터)</option>
+          <option value="b">대학 연계 R&amp;D (산학협력연구센터)</option>
+          <option value="c">해외 금융 (서울국제금융오피스)</option>
+          <option value="d">해당 없음</option>
+        </select></div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="runBtn" type="button">진단하기</button>
+      <button class="btn sec" id="rstBtn" type="button">초기화</button>
+    </div>
+    <div id="res"></div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section id="faq">
+  <h2>FAQ</h2>
+
+  <details>
+    <summary>외국인투자기업이면 인센티브를 다 받을 수 있나요?</summary>
+    <p>아닙니다. 인센티브별로 요건이 다릅니다. 현금지원과 보조금은 외국인투자비율 30% 이상, 조세감면은 미화 200만 달러 이상 투자와 공장·사업장 신설을 요구합니다. “외투기업 등록”과 “인센티브 수급 자격”은 별개의 판단입니다.</p>
+  </details>
+
+  <details>
+    <summary>국내 기업 지분을 인수하는 방식인데 세금 감면을 받을 수 있나요?</summary>
+    <p>기존 주식 또는 지분 취득에 의한 외국인투자는 조세감면 대상에서 제외됩니다(인베스트서울 조세감면 절차 2단계 명시). 감면이 목적이라면 신주 발행을 통한 투자 구조를 검토해야 합니다. 딜 종결 후에는 되돌릴 수 없는 항목입니다.</p>
+  </details>
+
+  <details>
+    <summary>현금지원은 얼마를 받을 수 있나요?</summary>
+    <p>사전에 확정된 금액표는 없습니다. 지원금액은 협상 및 외국인투자위원회 심의를 거쳐 결정됩니다. 다만 지원 용도는 정해져 있어, 토지·건물 매입비 또는 임대료, 건축비, 자본재·연구기자재 구입비, 전기·통신 등 기반시설 설치비, 고용·교육훈련보조금 범위에서 논의됩니다.</p>
+  </details>
+
+  <details>
+    <summary>취득세·재산세는 몇 년 동안 얼마나 줄어드나요?</summary>
+    <p>사업개시일부터 10년간 감면대상세액 전액, 그 다음 5년간 50%가 경감됩니다. 감면대상세액은 해당 재산의 산출세액에 외국인투자비율을 곱한 금액이므로, 지분율이 낮으면 감면 폭도 그만큼 줄어듭니다(지방세특례제한법 제78조의3).</p>
+  </details>
+
+  <details>
+    <summary>10명을 새로 뽑으면 10명분 고용보조금이 나오나요?</summary>
+    <p>아닙니다. 전년도 대비 상시 고용인원 증가분이 5명을 초과하는 경우 그 초과 인원에 대해서만 지급됩니다. 10명이 늘었다면 초과분 5명이 대상이고, 1인당 월 100만원 이하로 총 6개월 범위입니다. 기업당 한도는 2억원입니다.</p>
+  </details>
+
+  <details>
+    <summary>사내에서 자체 교육을 하는데 교육훈련보조금이 되나요?</summary>
+    <p>교육훈련보조금은 신규 고용한 인력을 「직업교육훈련촉진법」에 따른 직업교육훈련기관에서 교육훈련한 경우를 요건으로 합니다. 자체 교육만으로는 요건을 충족하기 어렵고, 위탁 기관과 실시 증빙을 미리 설계해두는 편이 안전합니다.</p>
+  </details>
+
+  <details>
+    <summary>8대 신성장동력산업이 아니면 보조금은 포기해야 하나요?</summary>
+    <p>또 하나의 경로가 있습니다. 외국인투자유치 사업 MOU 체결 등을 통해 서울시가 직접 유치한 기업도 보조금 대상입니다. 업종이 애매한 경우 투자 협의 초기부터 서울시·인베스트서울과의 공식 접촉 기록을 남기는 것이 실익이 있습니다.</p>
+  </details>
+
+  <details>
+    <summary>조세감면 결정은 얼마나 걸립니까?</summary>
+    <p>신청일로부터 20일 이내 통보가 기준입니다. 다만 기술 자료가 부족하거나 관계부처 협의가 지연되면 자료 보완 요청과 함께 처리기간 연장이 통보됩니다. 고도기술 증빙자료의 완성도가 곧 처리 속도입니다.</p>
+  </details>
+
+  <details>
+    <summary>입주공간은 임대료가 얼마인가요?</summary>
+    <p>공개된 수치는 서울국제금융오피스의 전용면적 1㎡당 월 30,000원(VAT 별도), 최대 입주기간 5년입니다. 첨단산업센터와 산학협력연구센터는 입주자격·임대기간·비용이 센터별로 달라 개별 문의가 필요합니다(+82-2-6361-4120).</p>
+  </details>
+
+  <details>
+    <summary>Core기업이 아니어도 지원사업에 참여할 수 있나요?</summary>
+    <p>올인원 패키지는 별도 모집으로 신청이 가능하지만, 2026 법률·회계 실사 지원 프로그램은 Core기업 전용 사업입니다. 또한 이 사업은 공고문·포스터에 안내된 전용 신청 페이지로만 접수하며, 그 외 수단으로 접수된 서류는 받지 않습니다.</p>
+  </details>
+
+  <details>
+    <summary>선착순 사업인데 정원이 차면 대기할 수 있나요?</summary>
+    <p>2026 법률·회계 실사 지원 프로그램은 정원 6개사, 대기자 정원 0으로 공고되었습니다. 대기 명단이 없으므로 접수 개시 시점(2026-08-14 13:00)에 맞춰 준비를 끝내두는 것이 유일한 대응입니다.</p>
+  </details>
+</section>
+
+<!-- 12. 링크 -->
+<section id="links">
+  <h2>관련 링크</h2>
+  <div class="grid g3">
+    <a class="lk" href="https://investseoul.kr/web/main/mainPage.do" target="_blank" rel="noopener">
+      <b>인베스트서울(서울투자진흥재단)</b>
+      <span>인센티브 4종 안내, 진행 중 지원사업 공고</span>
+      <em>investseoul.kr</em>
+    </a>
+    <a class="lk" href="https://investseoul.kr/web/content.do?proFn=9994110" target="_blank" rel="noopener">
+      <b>현금지원 안내</b>
+      <span>지원대상·지원요건·지원내용</span>
+      <em>investseoul.kr/web/content.do?proFn=9994110</em>
+    </a>
+    <a class="lk" href="https://investseoul.kr/web/content.do?proFn=9994120" target="_blank" rel="noopener">
+      <b>보조금 지원 안내</b>
+      <span>고용보조금·교육훈련보조금 요건과 한도</span>
+      <em>investseoul.kr/web/content.do?proFn=9994120</em>
+    </a>
+    <a class="lk" href="https://investseoul.kr/web/content.do?proFn=9994150" target="_blank" rel="noopener">
+      <b>조세감면 안내</b>
+      <span>감면율·최소 투자액·신청 절차 5단계</span>
+      <em>investseoul.kr/web/content.do?proFn=9994150</em>
+    </a>
+    <a class="lk" href="https://investseoul.kr/web/content.do?proFn=9994160" target="_blank" rel="noopener">
+      <b>입주공간 지원 안내</b>
+      <span>첨단산업센터·산학협력연구센터·국제금융오피스</span>
+      <em>investseoul.kr/web/content.do?proFn=9994160</em>
+    </a>
+    <a class="lk" href="https://www.law.go.kr" target="_blank" rel="noopener">
+      <b>국가법령정보센터</b>
+      <span>외국인투자 촉진법·시행령, 지방세특례제한법 원문</span>
+      <em>law.go.kr</em>
+    </a>
+    <a class="lk" href="https://www.investkorea.org" target="_blank" rel="noopener">
+      <b>인베스트코리아(KOTRA)</b>
+      <span>외국인투자신고 접수 기관, 인센티브 해설</span>
+      <em>investkorea.org</em>
+    </a>
+    <a class="lk" href="https://www.seoul.go.kr" target="_blank" rel="noopener">
+      <b>서울특별시</b>
+      <span>외국인투자 지원 조례 및 정책 자료</span>
+      <em>seoul.go.kr</em>
+    </a>
+    <a class="lk" href="https://www.moef.go.kr" target="_blank" rel="noopener">
+      <b>기획재정부</b>
+      <span>조세감면 사전확인·신청·결정 주무기관</span>
+      <em>moef.go.kr</em>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ft">
+    <p><strong>출처</strong> — 인베스트서울(서울투자진흥재단) 인센티브 안내 4종(현금지원 proFn=9994110, 보조금 proFn=9994120, 조세감면 proFn=9994150, 입주공간 proFn=9994160) 및 2026년 모집공고(올인원 패키지 2026-03-12 게시, Core기업 법률·회계 실사 지원 2026-08-14 게시).</p>
+    <p><strong>법령 근거</strong> — 「외국인투자 촉진법」 제14조의2(현금지원), 같은 법 시행령 제20조의2(현금지원의 용도 등), 산업통상자원부 「현금지원제도 운영요령」 제3조(지원대상 외국인투자비율 100분의 30), 「지방세특례제한법」 제78조의3(외국인투자에 대한 감면), 「직업교육훈련촉진법」, 「서울특별시 외국인투자 지원조례」.</p>
+    <p><strong>고시번호·시행일</strong> — 개별 고시번호 및 최신 시행일은 국가법령정보센터에서 확인하십시오. <span class="bd bd-w">확인 필요</span></p>
+    <p><strong>법적 효력 없음</strong> — 이 페이지는 설명 편의를 위한 정리 자료이며 법적 효력이 없습니다. 지원 여부·금액·일정은 개별 협상, 외국인투자위원회 심의, 관계부처 결정, 해당 연도 공고에 따라 달라집니다.</p>
+    <p><strong>문의</strong> — 입주공간 +82-2-6361-4120 / 올인원 패키지 02-6361-4124 / Core기업 법률·회계 실사 02-6361-4145</p>
+    <p><strong>최종 반영</strong> — 2026년 8월</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* theme */
+  var KEY='seoul.html-theme';
+  var root=document.documentElement;
+  try{ var s=localStorage.getItem(KEY); if(s==='dark'||s==='light') root.setAttribute('data-theme',s); }catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{ localStorage.setItem(KEY,n); }catch(e){}
+  });
+
+  /* active tab */
+  var here=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  var links=document.querySelectorAll('#tabs a');
+  var matched=false;
+  for(var i=0;i<links.length;i++){
+    var href=(links[i].getAttribute('href')||'').toLowerCase();
+    if(href===here){ links[i].classList.add('active'); matched=true; }
+  }
+  if(!matched){
+    for(var j=0;j<links.length;j++){
+      if((links[j].getAttribute('href')||'')==='seoul.html'){ links[j].classList.add('active'); }
+    }
+  }
+
+  /* snav offset */
+  function fit(){
+    var h=document.querySelector('header .hd').offsetHeight + document.getElementById('tabs').offsetHeight;
+    document.documentElement.style.setProperty('--snavtop', h+'px');
+  }
+  fit(); window.addEventListener('resize',fit);
+
+  /* diagnosis */
+  var IDS=['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12'];
+  function v(id){ return document.getElementById(id).value; }
+
+  document.getElementById('rstBtn').addEventListener('click',function(){
+    for(var i=0;i<IDS.length;i++){ document.getElementById(IDS[i]).value=''; }
+    document.getElementById('res').innerHTML='';
+  });
+
+  document.getElementById('runBtn').addEventListener('click',function(){
+    var bad=[], warn=[], good=[], miss=[];
+    for(var i=0;i<IDS.length;i++){ if(!v(IDS[i])) miss.push(i+1); }
+
+    /* Q1 외국인투자비율 */
+    var a=v('q1');
+    if(a==='a') good.push('외국인투자비율 30% 이상 — 현금지원·보조금의 공통 최소 요건을 충족합니다 (외국인투자 촉진법 시행령 제20조의2, 현금지원제도 운영요령 제3조).');
+    if(a==='b') bad.push('외국인투자비율이 30% 미만입니다. 현금지원 대상은 100분의 30 이상인 경우에 한정되므로, 증자 등으로 지분율을 먼저 끌어올려야 합니다 (현금지원제도 운영요령 제3조).');
+    if(a==='c') bad.push('외국인투자비율 10% 미만은 외국인투자 자체의 인정 범위부터 검토해야 하며 현금지원·보조금 요건에 미달합니다 (외국인투자 촉진법 시행령 제20조의2).');
+    if(a==='d') warn.push('외국인투자비율이 미확정입니다. 30% 이상 여부가 인센티브 전체의 분기점이므로 딜 구조 확정 전에 반드시 시뮬레이션하십시오 (현금지원제도 운영요령 제3조).');
+
+    /* Q2 투자방식 */
+    var b=v('q2');
+    if(b==='a') good.push('신주취득 방식으로 현금지원 지원요건과 조세감면 대상 요건을 모두 만족합니다 (인베스트서울 현금지원 지원요건, 조세감면 절차 2단계).');
+    if(b==='b') bad.push('기존 주식·지분(구주) 취득에 의한 외국인투자는 조세감면 대상에서 제외됩니다. 신주 발행 구조로의 전환 없이는 감면을 받을 수 없습니다 (인베스트서울 조세감면 절차 2단계).');
+    if(b==='c') bad.push('장기차관 방식은 현금지원의 신주취득 요건을 충족하지 못합니다. 출자 방식으로의 재설계가 필요합니다 (인베스트서울 현금지원 지원요건).');
+    if(b==='d') warn.push('투자 구조가 미확정입니다. 신주취득으로 설계할 경우에만 조세감면·현금지원 경로가 열립니다 (인베스트서울 현금지원 지원요건).');
+
+    /* Q3 투자규모 */
+    var c=v('q3');
+    if(c==='a') good.push('미화 200만 달러 이상 투자로 조세감면의 최소 투자금액 요건을 충족합니다 (인베스트서울 조세감면 지원요건, 지방세특례제한법 제78조의3).');
+    if(c==='b') warn.push('투자액이 미화 200만 달러에 미달합니다. 다만 지원대상 산업·형태에 따라 최소 투자금액 조건에 차이가 있으므로 개별 확인이 필요합니다 (인베스트서울 조세감면 지원요건).');
+    if(c==='c') bad.push('투자액 미화 100만 달러 미만은 조세감면의 최소 투자금액 기준(200만 달러 이상)에서 크게 벗어납니다 (인베스트서울 조세감면 지원요건).');
+    if(c==='d') warn.push('투자 규모 미정. 조세감면 검토를 위해 미화 200만 달러 기준선 대비 위치를 먼저 확정하십시오 (인베스트서울 조세감면 지원요건).');
+
+    /* Q4 시설 */
+    var d=v('q4');
+    if(d==='a') good.push('공장·사업장 신설은 현금지원의 시설 요건과 조세감면의 “공장 또는 사업장의 신설” 요건을 동시에 충족합니다 (인베스트서울 현금지원·조세감면 지원요건).');
+    if(d==='b') warn.push('증설은 현금지원 요건에는 해당하나, 조세감면은 “신설”을 요건으로 하므로 감면 적용 여부를 별도 확인해야 합니다 (인베스트서울 조세감면 지원요건).');
+    if(d==='c') good.push('R&D 시설 신·증설은 현금지원 지원요건에 명시된 대상입니다. 연구기자재 구입비까지 지원 용도에 포함됩니다 (인베스트서울 현금지원 지원내용).');
+    if(d==='d') bad.push('시설 신·증설 없는 사무실 임차만으로는 현금지원의 지원요건을 충족하지 못합니다. 입주공간 지원과 지원사업 경로로 전환해 검토하십시오 (인베스트서울 현금지원 지원요건).');
+
+    /* Q5 분야 */
+    var e=v('q5');
+    if(e==='a') good.push('서울시 8대 신성장동력산업(IT·융합, 녹색산업, 디지털 콘텐츠, 비즈니스 서비스, 패션·디자인, 금융, 관광·컨벤션, 바이오)에 해당하여 서울시 보조금 지원대상입니다 (인베스트서울 보조금 지원대상).');
+    if(e==='b') good.push('첨단기술·첨단제품 또는 소재·부품·장비 생산 공장의 신·증설은 현금지원 지원대상에 직접 열거되어 있습니다 (인베스트서울 현금지원 지원대상).');
+    if(e==='c') good.push('국내 개발 수준이 낮거나 개발되지 않은 기술을 수반하는 사업은 조세감면 지원대상입니다. 고도기술 증빙자료의 완성도가 처리기간을 좌우합니다 (인베스트서울 조세감면 지원대상·절차 3단계).');
+    if(e==='d') warn.push('일반 업종은 지원대상 열거에 직접 해당하지 않습니다. 서울시 MOU 등 직접 유치 경로 또는 대규모 고용 요건 충족 여부로 우회 검토가 필요합니다 (인베스트서울 보조금·현금지원 지원대상).');
+
+    /* Q6 연구인력 */
+    var f=v('q6');
+    if(f==='a') good.push('연구전담인력 5명 이상 채용 계획은 연구시설 신·증설형 현금지원 대상 요건을 충족합니다. 단, 관련 분야 석사 이상 또는 학사 + 연구경력 3년 이상임을 증빙해야 인원으로 인정됩니다 (인베스트서울 현금지원 지원대상).');
+    if(f==='b') warn.push('연구전담인력이 5명에 미달합니다. 연구시설형 현금지원 요건은 5명 이상이므로 채용 계획을 재조정하거나 다른 지원대상 유형으로 접근하십시오 (인베스트서울 현금지원 지원대상).');
+    if(f==='c') warn.push('연구전담인력 없음. 연구시설형 현금지원 경로는 닫히며, 첨단제품 제조·고용 규모 등 다른 유형으로 검토해야 합니다 (인베스트서울 현금지원 지원대상).');
+
+    /* Q7 고용증가 */
+    var g=v('q7');
+    if(g==='a') good.push('전년도 대비 내국인 상시고용 증가분이 5명을 초과하여 고용보조금 지급 대상 인원이 발생합니다. 초과 인원에 대해 1인당 월 100만원 이하, 총 6개월 범위로 지급됩니다 (인베스트서울 보조금 지원요건·지원내용).');
+    if(g==='b') bad.push('상시고용 증가분이 5명 이하이면 초과 인원이 없어 고용보조금이 지급되지 않습니다. 보조금은 5명 초과 인원분에 한합니다 (인베스트서울 보조금 지원요건).');
+    if(g==='c') bad.push('고용 증가가 없어 고용보조금 지급 요건을 충족하지 못합니다 (인베스트서울 보조금 지원요건).');
+
+    /* Q8 경과기간 */
+    var h=v('q8');
+    if(h==='a') good.push('최초·증액 투자일로부터 5년 이내의 신규 고용·교육훈련으로 보조금 기간 요건을 충족합니다 (인베스트서울 보조금 지원요건).');
+    if(h==='b') bad.push('최초 또는 증액 투자일로부터 5년을 초과했습니다. 보조금은 5년 이내의 신규 고용·교육훈련에만 적용되므로, 증액 투자를 통한 기산점 재설정 여부를 검토해야 합니다 (인베스트서울 보조금 지원요건).');
+    if(h==='c') good.push('투자 전 단계입니다. 투자 실행 시점부터 5년의 보조금 창구가 열리므로, 고용·교육훈련 계획을 투자 일정과 함께 설계하면 유리합니다 (인베스트서울 보조금 지원요건).');
+
+    /* Q9 교육훈련 */
+    var i2=v('q9');
+    if(i2==='a') good.push('직업교육훈련기관 위탁 계획으로 교육훈련보조금 요건을 충족합니다. 기업당 최대 2억원 한도입니다 (인베스트서울 보조금 지원요건·지원내용, 직업교육훈련촉진법).');
+    if(i2==='b') warn.push('사내 자체 교육만으로는 교육훈련보조금 요건을 충족하기 어렵습니다. 「직업교육훈련촉진법」상 직업교육훈련기관 실시가 요건입니다 (인베스트서울 보조금 지원요건).');
+    if(i2==='c') warn.push('교육훈련 계획이 없어 교육훈련보조금(최대 2억원) 경로를 활용하지 못합니다. 고용보조금만 검토 대상입니다 (인베스트서울 보조금 지원내용).');
+
+    /* Q10 유치경로 */
+    var j2=v('q10');
+    if(j2==='a') good.push('서울시가 MOU 등을 통해 직접 유치한 기업은 8대 신성장동력산업 해당 여부와 별개로 보조금 지원대상입니다 (인베스트서울 보조금 지원대상).');
+    if(j2==='b') warn.push('유치 협의 중 단계입니다. MOU 체결 여부가 보조금 대상 판정의 대체 경로가 되므로 공식 접촉 기록을 남기십시오 (인베스트서울 보조금 지원대상).');
+    if(j2==='c') warn.push('자체 진출인 경우 8대 신성장동력산업 해당 여부만으로 보조금 대상이 결정됩니다. 업종 적합성 검토가 핵심입니다 (인베스트서울 보조금 지원대상).');
+
+    /* Q11 지역본부 */
+    var k=v('q11');
+    if(k==='a') good.push('다국적기업의 국제 또는 지역 본부는 현금지원 지원대상에 독립 항목으로 열거되어 있습니다 (인베스트서울 현금지원 지원대상).');
+    if(k==='b') warn.push('지역본부 설치를 검토 중이라면 현금지원 협상 카드로 활용 가치가 있습니다. 확정 시 지원대상 유형이 하나 추가됩니다 (인베스트서울 현금지원 지원대상).');
+    if(k==='c') good.push('지역본부 미해당. 다른 지원대상 유형(첨단기술·소재부품장비·연구시설·고용)으로 접근하면 됩니다 (인베스트서울 현금지원 지원대상).');
+
+    /* Q12 입주공간 */
+    var l=v('q12');
+    if(l==='a') good.push('미디어·콘텐츠·IT 업종은 첨단산업센터 입주지원 산업군에 해당합니다. 보증금·임대료 지원 대상이며 입주조건은 센터 개별 문의가 필요합니다 (인베스트서울 입주공간 지원).');
+    if(l==='b') good.push('서울 소재 대학연구소·대학과 공동연구를 수행하는 외국 연구소는 산학협력연구센터 입주지원 대상입니다 (인베스트서울 입주공간 지원).');
+    if(l==='c') good.push('국내 신규 또는 재진입 해외 금융 업종은 서울국제금융오피스(여의도 ONE IFC) 대상입니다. 전용면적 1㎡당 월 30,000원(VAT 별도), 최대 입주기간 5년입니다 (인베스트서울 입주공간 지원).');
+    if(l==='d') warn.push('입주공간 수요가 없다면 임대공간 지원은 검토 대상에서 제외하고 현금지원·보조금·조세감면에 집중하십시오 (인베스트서울 인센티브 안내).');
+
+    /* render */
+    var html='';
+    if(miss.length){
+      html+='<div class="rbox warn"><h4>미선택 문항</h4><ul><li>'+miss.join(', ')+'번 문항이 선택되지 않았습니다. 해당 항목은 판정에서 제외되었습니다.</li></ul></div>';
+    }
+    if(bad.length===0 && miss.length===0){
+      html+='<div class="rbox ok"><h4>결격 사유 없음</h4><ul><li>확인된 결격 요건이 없습니다. 다만 지원 규모와 선정은 협상·외국인투자위원회 심의·개별 공고에 따라 결정됩니다 (인베스트서울 현금지원 지원내용).</li></ul></div>';
+    }
+    if(bad.length){
+      html+='<div class="rbox bad"><h4>신청 불가 · 선결 과제 ('+bad.length+')</h4><ul><li>'+bad.join('</li><li>')+'</li></ul></div>';
+    }
+    if(warn.length){
+      html+='<div class="rbox warn"><h4>보완 필요 ('+warn.length+')</h4><ul><li>'+warn.join('</li><li>')+'</li></ul></div>';
+    }
+    if(good.length){
+      html+='<div class="rbox"><h4>강점 · 활용 포인트 ('+good.length+')</h4><ul><li>'+good.join('</li><li>')+'</li></ul></div>';
+    }
+    html+='<div class="note"><strong>다음 단계.</strong> ① 지분율 30%·신주취득·시설 신증설 세 가지 구조 항목을 계약서 초안 단계에서 확정 '+
+          '→ ② 조세감면 대상사업 사전확인을 기획재정부에 신청 → ③ 외국환은행 또는 KOTRA에 외국인투자신고 '+
+          '→ ④ 사업개시일이 속하는 과세연도 종료일 전에 조세감면 신청 '+
+          '→ ⑤ 인베스트서울에 현금지원·보조금 협상 및 Core기업/올인원 패키지 공고 일정 문의(02-6361-4124). '+
+          '본 결과는 참고용 간이 진단입니다.</div>';
+
+    var box=document.getElementById('res');
+    box.innerHTML=html;
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
+</body>
+</html>
